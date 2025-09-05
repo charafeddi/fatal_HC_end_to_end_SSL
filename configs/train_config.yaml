@@ -1,0 +1,46 @@
+train:
+  # Data paths (ensure these match your actual directory structure)
+  data_paths:
+    train_labeled_images: '../dataset/training_set/labeled_data'
+    train_labeled_masks: '../dataset/training_set/labeled_data'
+    train_unlabeled_images: '../dataset/training_set/unlabeled_data'
+    test_images: '../dataset/test_set'
+    test_masks: '../dataset/test_set'
+
+  # Training hyperparameters
+  epochs: 100 # Number of training epochs
+  batch_size: 16 # Total batch size (e.g., 8 labeled + 8 unlabeled)
+  
+  optimizer: 'Adam' # Options: 'SGD', 'Adam'
+  learning_rate: 0.0000005 # Reduced learning rate to prevent NaN loss
+  momentum: 0.9 # Only for SGD
+  weight_decay: 0.0001 # L2 regularization
+
+  # Learning rate scheduler
+  lr_scheduler:
+    use_scheduler: True
+    step_milestones: [50, 80] # Epochs at which to decay LR
+    gamma: 0.1 # Factor by which to decay LR
+
+  # Loss weights
+  loss_weights:
+    heatmap_loss_weight: 1.0
+    offset_loss_weight: 1.0
+    ellipse_loss_weight: 1.0
+
+  # Focal Loss parameters
+  focal_loss_alpha: 0.0 # Alpha parameter for Focal Loss
+  focal_loss_alpha_t_weight: 0.75 # Balancing parameter (alpha_t), common value for positive class
+  focal_loss_beta: 2.0 # Beta parameter for Focal Loss (often called gamma in other implementations)
+
+  # Early stopping
+  early_stopping:
+    use_early_stopping: True
+    patience: 10 # Number of epochs to wait for improvement
+    min_delta: 0.001 # Minimum change to qualify as an improvement
+    monitor_metric: 'val_loss' # Metric to monitor: 'val_loss' or 'val_hc_diff'
+    mode: 'min' # 'min' for loss, 'max' for accuracy/IoU
+
+  # Model saving and results
+  model_save_dir: '../models/'
+  results_dir: '../results/'

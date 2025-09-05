@@ -1,0 +1,23 @@
+model:
+  encoder_name: 'resnet101' # or 'resnet50', 'efficientnet-b0', etc.
+  pretrained: True
+  
+  # Decoder and Heads configurations
+  decoder_channels: [256, 128, 64, 32, 16] # Channels for decoder blocks
+  
+  heatmap_head:
+    in_channels: 16 # Output channels from the last decoder block
+    heatmap_sigma: 15.0 # Sigma for Gaussian heatmap generation
+
+  offset_head:
+    in_channels: 16 # Output channels from the last decoder block
+
+  ellipse_head:
+    in_channels: 16 # Output channels from the last decoder block
+    hidden_dims: [64, 32] # Hidden layer dimensions for regression head
+
+  output_scale_factor: 1 # Changed from 8 to 4 to match likely model output resolution (512/4 = 128)
+
+  attention:
+    use_3d_attention: True
+    lambda_param: 0.001 # Ensure this is a float, not a string. No quotes!
